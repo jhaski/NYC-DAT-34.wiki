@@ -9,7 +9,7 @@ The first datafile is [demographics data](../tree/master/data/538/census_demogra
 The second datafile is [polling data from 2012](../tree/master/data/538/2012_poll_data_states.csv?dl=0). This file is tab-separated (even though the file says csv) and contains a collections of polls by state with a date and margin.
 
 ## Processing the data
-First, if you haven't done so already, make sure you have [cloned the course](./setup.md#github) repo to your machine.
+First, if you haven't done so already, either clone the course repo to your machine if you are familiar with git (or ask a TA!) or download the raw data files.
 
 Now, we may want to get some general idea of what is in the datasets. Here we will use to two basic commands, `cd`, to change directory and `ls` to list the files. Note that in unix, your home directory can be abbreviated by a tilde (`~`).
 

@@ -4,9 +4,9 @@
 
 We are going to take a look at election data from the 2012 election. This data is similar to that used by Nate Silver of 538 to predict the winner in the 2012 presidential election.  We will rely on previous election data from (2010 and 2008) to extract some insights that may be useful in this task.
 
-The first datafile is [demographics data](../data/538/census_demographics.csv?dl=0). This file contains demographics information by state, including statistics on income, age and race. The file is comma-separated with a header line in the first line.
+The first datafile is [demographics data](../tree/master/data/538/census_demographics.csv?dl=0). This file contains demographics information by state, including statistics on income, age and race. The file is comma-separated with a header line in the first line.
 
-The second datafile is [polling data from 2012](../data/538/2012_poll_data_states.csv?dl=0). This file is tab-separated (even though the file says csv) and contains a collections of polls by state with a date and margin.
+The second datafile is [polling data from 2012](../tree/master/data/538/2012_poll_data_states.csv?dl=0). This file is tab-separated (even though the file says csv) and contains a collections of polls by state with a date and margin.
 
 ## Processing the data
 First, if you haven't done so already, make sure you have [cloned the course](./setup.md#github) repo to your machine.

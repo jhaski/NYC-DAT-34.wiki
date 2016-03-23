@@ -6,20 +6,17 @@
 
 
 ## Practice: Unix
-pwd: Find where we are in the Volume.
-ls: List all the files and folders in our current location
-
-ls accepts a lot of arguments:
-
+* pwd: Find where we are in the Volume.
+* ls: List all the files and folders in our current location. ls accepts a lot of arguments:
+** -l, -n (-ln): view extended information about the files, like permissions, file size, etc. These are generally the most useful
 * sudo: superuser permissions let's us see dotfiles
-* -l, -n (-ln): view extended information about the files, like permissions, file size, etc. These are generally the most useful
 * cat: puts a file through standard in/out. Generally not as useful as...
 * less: a simple file viewer in bash. Here we can use
 	* the arrows to move around
 	* / to run a regex match
 	* q to go back to the command line
 
-Using our Class DropBox
+Using our class folder (~/Google Drive/homework/)
 
     cd homework_1
     cd example_student

@@ -34,7 +34,7 @@ Let's walk through a few examples:
 7. What Employees have BS degrees? (Hint: Look at LIKE operator)
 8. What supplier has the highest average product price *assuming they have at least 2 products* (Hint: Look at the HAVING operator)
 
-Submit these SQL queries as a .sql file to Dropbox, using SQL comments to have the question referring to each:
+Submit these SQL queries as a .sql file to Google Drive, using SQL comments to have the question referring to each:
 
     -- What customers are from the UK?
     SELECT * FROM Customers WHERE Country = 'UK'

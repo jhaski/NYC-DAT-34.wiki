@@ -14,7 +14,7 @@ First, if you haven't done so already, either clone the course repo to your mach
 Now, we may want to get some general idea of what is in the datasets. Here we will use to two basic commands, `cd`, to change directory and `ls` to list the files. Note that in unix, your home directory can be abbreviated by a tilde (`~`).
 
 ```sh
-cd ~/repo/DAT-27-NYC
+cd ~/repo/DAT-34-NYC
 ls
 cd data/538
 ls

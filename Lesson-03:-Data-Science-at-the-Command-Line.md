@@ -209,14 +209,6 @@ Let's have a look at the movie reviews from Amazon, which can be found in `data/
 1. What is the distribution of review scores? In other words, how many 1's, 2's, 3's, 4's and 5's?
 1. How many unique users are there? (Remember uniq -c gives a count per user, uniq gives the same list without the count)
 
-In practice, you'll have to deal with very large and ugly datasets. Let's look at NYC's 311 complaints in NYC in `data/311`.
-
-1. How many columns has this file? (Hint: use `grep -o`)
-1. Use `tr` to count the number of columns. (Hint: use `tr ',' '\n'` to translate commas into newlines)
-1. Are the two answers the same?
-1. What are the top 5 complaint types?
-1. How many days of complaints are registered?
-1. How many complaints for each day do you see?
 
 
 ### Additional Resources

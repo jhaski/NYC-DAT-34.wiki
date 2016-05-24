@@ -37,11 +37,11 @@ Please follow the prompted instructions. You will ssh into your master node by t
 
 The console will ask a security question. Type `yes`.
 
-When ssh'ed into your master node, follow the steps under Hadoop and Spark to get some experience with HDFS and PySpark, respectively.
 
 More information on launching a Spark cluster on AWS can be found on
 - [Apache Spark on Amazon EMR](http://aws.amazon.com/elasticmapreduce/details/spark/)
 - [Create a Cluster With Spark](https://docs.aws.amazon.com/ElasticMapReduce/latest/ReleaseGuide/emr-spark-launch.html)
+
 ### Download data
 
 Before exploring Hadoop and Spark, let's download some data to our master node.

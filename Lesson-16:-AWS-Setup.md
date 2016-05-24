@@ -128,7 +128,7 @@ Amazon EMR simplifies big data processing, providing a managed Hadoop framework 
 - Edit the following sections:
   - *Cluster Configuration*: give your cluster a name
   - *Software Configuration*:
-    - *Release*: Choose 'emr-4.0.0'
+    - *Release*: Choose 'emr-4.5.0'
     - *Applications*: Choose 'All Applications'
   - *Hardware Configuration*: 3 is a typical number of instances
   - *Security and Access*: select your key pair (see the [above section](#creating-a-key-pair-for-ec2))

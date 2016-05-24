@@ -111,39 +111,3 @@ Or, vice versa, downloading a file from the instance to your local machine:
 ```sh
 scp -i myKeyPair.pem ec2-user@11.123.123.11:~/hello.py .  # downloads hello.py from the EC2's ~ folder
 ```
-
-#### web hosting
-
-If you set up the right permissions in your AWS console, you should be able to run your Flask site on your ec2 instance, and access the website at the same IP address
-
-    http://11.123.123.11
-
-
-### Launching a Spark Cluster
-
-Amazon EMR simplifies big data processing, providing a managed Hadoop framework that makes it easy, fast, and cost-effective to distribute and process vast amounts of your data across dynamically scalable Amazon EC2 instances. You can also run other popular distributed frameworks such as Spark and Presto in Amazon EMR, and interact with data in other AWS data stores such as Amazon S3 and Amazon DynamoDB.
-
-- From your AWS console open the EMR Dashboard
-- Choose 'Create Cluster'
-- Edit the following sections:
-  - *Cluster Configuration*: give your cluster a name
-  - *Software Configuration*:
-    - *Release*: Choose 'emr-4.5.0'
-    - *Applications*: Choose 'All Applications'
-  - *Hardware Configuration*: 3 is a typical number of instances
-  - *Security and Access*: select your key pair (see the [above section](#creating-a-key-pair-for-ec2))
-- That's it! Click on 'Create Cluster' at the bottom of the page
-- Wait for the status to become "Waiting"
-- On the cluster details page find "Master public DNS", click on the ssh link.
-
-Please follow the prompted instructions. You will ssh into your master node by typing something along the lines of
-
-    ssh -i ~/.aws/ga.pem hadoop@ec2-52-22-146-230.compute-1.amazonaws.com
-
-The console will ask a security question. Type `yes`.
-
-When ssh'ed into your master node, follow the steps under Hadoop and Spark to get some experience with HDFS and PySpark, respectively.
-
-More information on launching a Spark cluster on AWS can be found on
-- [Apache Spark on Amazon EMR](http://aws.amazon.com/elasticmapreduce/details/spark/)
-- [Create a Cluster With Spark](https://docs.aws.amazon.com/ElasticMapReduce/latest/ReleaseGuide/emr-spark-launch.html)

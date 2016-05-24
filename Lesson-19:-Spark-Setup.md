@@ -288,40 +288,6 @@ Let's count the number of reviews per tag.
 - Compute the average rating per tag. _Hint:_ keep track of both the summed ratings per tag and the count per tag.  Use nested tuples like before.
 
 
-### Sample datasets
-
-Spark on AWS comes with some sample datasets that are stored on S3.  This dataset seems to be a log of IP calls.  Try to read (and reproduce) the following code and understand what each step does.
-
-```python
->>> data = sc.textFile("s3n://elasticmapreduce/samples/pig-apache/input")
->>> data.take(1)
-[u'66.249.67.3 - - [20/Jul/2009:20:12:22 -0700] "GET /gallery/main.php?g2_controller=exif.SwitchDetailMode&g2_mode=detailed&g2_return=%2Fgallery%2Fmain.php%3Fg2_itemId%3D15741&g2_returnName=photo HTTP/1.1" 302 5 "-" "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"']
->>> data.count()
-239344
->>> data.map( lambda x: x.split()[0] ).take(10)  # Get first 10 IP addresses
-[u'66.249.67.3', u'66.249.67.3', u'64.233.172.17', u'74.125.74.193', u'192.168.1.198', u'192.168.1.198', u'192.168.1.198', u'66.249.67.3', u'66.249.67.3', u'66.249.67.3']
-```
-
-Let's get a count of hits per IP using MapReduce. Note that `collect()` returns all the values, rather than the top so many as `take()` does.
-
-```python
->>> data.map(lambda x: (x.split()[0], 1)).reduceByKey(lambda a, b: a + b).collect()
-[(u'59.100.212.98', 7), (u'173.12.69.206', 6), (u'41.202.90.97', 6), ...]
-
-# Alternatively Use the Built-In aggregation functions
->>> ips = data.map(lambda x: x.split()[0])
-
-# Using GroupBy
->>> ips.groupBy(lambda x: x).map(lambda kv: (kv[0], len(kv[1]))).collect()
-
-# Using keyBy and countValuesByKey
->>> ips.keyBy(lambda x: x).countValuesByKey()
-
-# Using countByValue()
->>> ips.countByValue()
-```
-
-
 ### Machine Learning
 
 Spark has a common library for machine learning functionality called [mllib](http://spark.apache.org/docs/0.9.0/mllib-guide.html), however the functionality is still sparse.  Additionally, there have been efforts to integrate scikits-learn and Spark [example](https://gist.github.com/MLnick/4707012), [spylearn](https://github.com/ogrisel/spylearn)

@@ -322,3 +322,5 @@ predictionsAndRatings = predictions.map(lambda x: ((x[0], x[1]), x[2])) \
   .values()
 sqrt(predictionsAndRatings.map(lambda x: (x[0] - x[1]) ** 2).reduce(add) / float(n))
 ```
+
+[Example](https://github.com/databricks/spark-training/blob/master/machine-learning/python/solution/MovieLensALS.py) of hyperparameter optimization and train/test split using Spark

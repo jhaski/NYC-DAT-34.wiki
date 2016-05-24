@@ -54,6 +54,13 @@ Since this is not ipython, with cannot use the question mark to retrieve informa
 
 RDD stands for _Resilient Distributed Datasets_ and is the core abstraction of Apache Spark.  It's a collection of records that are partitioned across the machines of the cluster. It supports many common data manipulation operations.
 
+### Turn off annoying logging in PySpark
+
+```
+>>> logger = sc._jvm.org.apache.log4j
+>>> logger.LogManager.getLogger("org").setLevel( logger.Level.OFF )
+>>> logger.LogManager.getLogger("akka").setLevel( logger.Level.OFF )
+```
 
 ### Simple example
 
@@ -294,10 +301,24 @@ Spark has a common library for machine learning functionality called [mllib](htt
 
 Spark has some advantages for machine learning in that it can support multiple passes over a dataset in-memory, a vital operation for machine learning algorithms that require iteration.
 
-### Turn off annoying logging in PySpark
+### Using Spark ALS Algorithm to create movie recommendations
 
-```
->>> logger = sc._jvm.org.apache.log4j
->>> logger.LogManager.getLogger("org").setLevel( logger.Level.OFF )
->>> logger.LogManager.getLogger("akka").setLevel( logger.Level.OFF )
+```python
+from pyspark.mllib.recommendation import ALS
+ 
+def parseRating(line):
+    fields = line.split('::')
+    return (int(fields[0]), int(fields[1]), float(fields[2]))
+
+training = sc.textFile("/ratings.dat").map(parseRating).cache()
+ 
+model = ALS.train(training, rank = 10, iterations = 5)
+ 
+predictions = model.predictAll(training.map(lambda x: (x[0], x[1])))
+
+
+predictionsAndRatings = predictions.map(lambda x: ((x[0], x[1]), x[2])) \
+  .join(data.map(lambda x: ((x[0], x[1]), x[2]))) \
+  .values()
+sqrt(predictionsAndRatings.map(lambda x: (x[0] - x[1]) ** 2).reduce(add) / float(n))
 ```

@@ -157,9 +157,6 @@ The format is
 <!-- - How can we count the number of movies per category? -->
 <!-- *_HINT:_ You can't ... what's missing?* -->
 
-All answers are in [spark_solutions.md](./spark_solutions.md#data-exploration).
-
-
 ### Keys
 
 How many movies came out each year?  To answer this, we would like something analogous to the usual `GROUPBY` statement.  In spark, this is done by `keyBy` and `reduceByKey`.
@@ -262,8 +259,6 @@ Great, you're all set to nail the following exercises!
 - How many reviews per movie do we have on average?
 - (*) What is the distribution of average ratings per movie?  _Hint_: in the map phase, you should extract movie, rating and count per movies, and in the reduce phase you would sum all ratings and counts, and then finally divide the ratings by the count.  It works best if you map your data in a nested tuple, e.g., `(key, (rating, count))`.
 
-All answers are in [spark_solutions.md](./spark_solutions.md#joining).
-
 
 ### flatMap
 
@@ -291,8 +286,6 @@ Let's count the number of reviews per tag.
 #### Excercise
 
 - Compute the average rating per tag. _Hint:_ keep track of both the summed ratings per tag and the count per tag.  Use nested tuples like before.
-
-All answers are in [spark_solutions.md](./spark_solutions.md#flatmap).
 
 
 ### Sample datasets

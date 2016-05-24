@@ -98,15 +98,16 @@ PythonRDD[6] at RDD at PythonRDD.scala:43
 Let's filter all primes from the data.
 
 ```python
->>> def isprime(x):
-...    x = abs(int(x))  # ensure a non-negative integer
-...    if x <= 1:
-...        return False
-...    for i in xrange(2, int(x ** .5) + 1):
-...        if x % i == 0:
-...            return False
-...    return True
-...
+>>> 
+def isprime(x):
+    x = abs(int(x))  # ensure a non-negative integer
+    if x <= 1:
+        return False
+    for i in xrange(2, int(x ** .5) + 1):
+        if x % i == 0:
+            return False
+    return True
+
 >>> isprime(17)
 True
 >>> isprime(18)

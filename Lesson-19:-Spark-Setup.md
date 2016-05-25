@@ -235,15 +235,17 @@ Note that joining two keyed datasets return a single keyed dataset where each ro
 In the following exercises, we only care about a small amount of this data: the movie, the user, the category and rating.  So let's create a simpler dataset that just stores that
 
 ```python
->>> def createMovieRow(joined_row):
-...     """Given a row in the joined dataset, return `(title, [tags], user, rating)`"""
-...     movie_row = joined_row[1][0]
-...     ratings_row = joined_row[1][1]
-...     title, tags = movie_row.split("::")[1:3]
-...     tags = tags.split("|")
-...     user, _, rating = ratings_row.split("::")[0:3]
-...     rating = float(rating)
-...     return title, tags, user, rating
+>>>
+def createMovieRow(joined_row):
+    """Given a row in the joined dataset, return `(title, [tags], user, rating)`"""
+    movie_row = joined_row[1][0]
+    ratings_row = joined_row[1][1]
+    title, tags = movie_row.split("::")[1:3]
+    tags = tags.split("|")
+    user, _, rating = ratings_row.split("::")[0:3]
+    rating = float(rating)
+    return title, tags, user, rating
+
 ...
 >>> data = joined.map(createMovieRow)
 >>> data.take(3)
